@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Linkrecap: tu año en portada</title>
+<meta name="description" content="Convierte el Excel de tus estadísticas en cinco tarjetas listas para publicar. Gratis, sin registro y sin que tus datos salgan del navegador.">
+<meta name="author" content="Eric Riveiro">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' stroke='%23141414' stroke-width='2' d='M5 2h22v28H5z'/%3E%3Cpath fill='%23141414' d='M9 6h14v3H9zM9 24h14v2H9z'/%3E%3Ccircle cx='16' cy='16.500' r='5' fill='%23d20a2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fuentes.css">
+<link rel="stylesheet" href="estilo.css">
+</head><body class="w">
+<header class="w-cab"><strong class="w-marca">Linkrecap</strong><button type="button" id="otra" class="w-claro" hidden>Empezar de nuevo</button></header>
+
+<main id="inicio">
+  <div class="w-hero">
+    <section class="w-entra">
+      <h1 class="w-h1">Tu año en portada</h1>
+      <p class="w-lema">Suelta el Excel de tus estadísticas de LinkedIn y llévate cinco tarjetas que cuentan qué pasó, aunque hayas publicado poco.</p>
+      <label class="w-suelta" id="suelta"><input type="file" id="archivo" accept=".xlsx,.xls"><b>Elige tu Excel</b><span>o arrástralo hasta aquí</span></label>
+      <p id="error" class="w-error" role="alert" hidden></p>
+      <p class="w-otras"><button type="button" id="ejemplo" class="w-claro">Probar con un ejemplo</button><button type="button" id="mano" class="w-claro">Escribir las cifras a mano</button></p>
+      <p class="w-peq">Gratis y sin registro. El Excel se lee en tu navegador y no se envía a ningún sitio. <a href="#como">Cómo conseguirlo</a></p>
+    </section>
+    <div class="w-escapar" role="group" aria-label="Elige un estilo y mira sus tarjetas">
+      <div class="w-abanico" id="abanico"></div>
+      <div class="w-elige"><button type="button" id="antes" aria-label="Estilo anterior">←</button><div id="nombres"></div><button type="button" id="luego" aria-label="Estilo siguiente">→</button></div>
+      <div id="paginas" class="w-paginas"></div>
+    </div>
+  </div>
+  <section class="w-como" id="como">
+    <h2>Cómo conseguir el Excel</h2>
+    <ol class="w-guia">
+      <li><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="2" y="2" width="316" height="196" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M2 30h316" stroke="#141414" stroke-width="3"/><g fill="#141414"><circle cx="17" cy="16" r="4"/><circle cx="31" cy="16" r="4"/><circle cx="45" cy="16" r="4"/></g><rect x="62" y="8" width="244" height="16" fill="#e6e6e6"/><text x="68" y="20" font-size="10.5" font-family="Libre Franklin,sans-serif" font-weight="600">linkedin.com/analytics/creator/content</text><text x="20" y="62" font-size="17" font-family="Libre Franklin,sans-serif" font-weight="600">Contenido</text><path d="M20 164h280" stroke="#bbb" stroke-width="2"/><path d="M20 150 62 138l38 8 42-52 36 40 44-20 40 22 38-8" fill="none" stroke="var(--f)" stroke-width="5" stroke-linejoin="round"/><g fill="#d0d0d0"><rect x="20" y="174" width="34" height="7"/><rect x="92" y="174" width="34" height="7"/><rect x="170" y="174" width="34" height="7"/><rect x="250" y="174" width="34" height="7"/></g></svg><h3>Abre tus estadísticas</h3><p>En un ordenador, entra en <a href="https://www.linkedin.com/analytics/creator/content/" target="_blank" rel="noopener">tus estadísticas de contenido</a>. En la app del móvil no sale el botón de exportar.</p></li>
+      <li><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="2" y="2" width="316" height="196" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M2 30h316" stroke="#141414" stroke-width="3"/><g fill="#141414"><circle cx="17" cy="16" r="4"/><circle cx="31" cy="16" r="4"/><circle cx="45" cy="16" r="4"/></g><rect x="20" y="42" width="178" height="30" fill="#141414"/><text x="32" y="62" font-size="14" fill="#fff" font-family="Libre Franklin,sans-serif" font-weight="600">Periodo</text><path d="m176 53 6 7 6-7" fill="none" stroke="#fff" stroke-width="3"/><rect x="20" y="72" width="178" height="112" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="38" cy="92" r="6" fill="#fff" stroke="#141414" stroke-width="2"/><text x="54" y="97" font-size="14" font-family="Libre Franklin,sans-serif" font-weight="600">Últimos 28 días</text><circle cx="38" cy="126" r="6" fill="#fff" stroke="#141414" stroke-width="2"/><text x="54" y="131" font-size="14" font-family="Libre Franklin,sans-serif" font-weight="600">Últimos 90 días</text><rect x="21" y="146" width="176" height="31" fill="#ffd21f"/><circle cx="38" cy="161" r="6" fill="#141414" stroke="#141414" stroke-width="2"/><text x="54" y="166" font-size="14" font-family="Libre Franklin,sans-serif" font-weight="600">Últimos 365 días</text><path transform="translate(186 160)" d="M0 0v26l6-6 5 11 6-3-5-10h9z" fill="#fff" stroke="#141414" stroke-width="2.500" stroke-linejoin="round"/></svg><h3>Elige todo el año</h3><p>Marca los últimos 365 días. Si te deja poner fechas, del 1 de enero al 31 de diciembre.</p></li>
+      <li><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="2" y="2" width="316" height="196" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M2 30h316" stroke="#141414" stroke-width="3"/><g fill="#141414"><circle cx="17" cy="16" r="4"/><circle cx="31" cy="16" r="4"/><circle cx="45" cy="16" r="4"/></g><rect x="196" y="42" width="106" height="36" fill="#ffd21f" stroke="#141414" stroke-width="2.500"/><text x="249" y="65" font-size="15" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-weight="600">Exportar</text><path transform="translate(284 62)" d="M0 0v26l6-6 5 11 6-3-5-10h9z" fill="#fff" stroke="#141414" stroke-width="2.500" stroke-linejoin="round"/><path d="M196 60h-62c-22 0-30 10-30 34" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="6 5"/><path d="m96 88 8 10 8-10" fill="none" stroke="#141414" stroke-width="3"/><path d="M22 110h52l14 14v58H22z" fill="#1d7044"/><path d="M74 110v14h14" fill="#fff" fill-opacity=".5"/><path d="m42 138 24 32m0-32-24 32" stroke="#fff" stroke-width="6"/><text x="104" y="140" font-size="14.500" font-family="Libre Franklin,sans-serif" font-weight="600">AnalisisConjunto_…</text><text x="104" y="162" font-size="14.500" fill="#555" font-family="Libre Franklin,sans-serif" font-weight="600">o AggregateAnalytics_…</text></svg><h3>Pulsa Exportar</h3><p>Guarda el archivo tal cual y suéltalo aquí. No hace falta abrirlo.</p></li>
+    </ol>
+    <div class="w-espera"><div><h3>¿LinkedIn te pide esperar unos minutos?</h3><p>Entonces estás en «Descargar mis datos», dentro de Ajustes. Ese archivo no trae tus impresiones, marques lo que marques. El Excel que necesitas sale del botón Exportar de tus estadísticas.</p></div></div>
+    <div class="w-notas"><div><p><strong>¿Lo tendrás más tarde?</strong> Empieza a escribir tu historia y deja la pestaña abierta. Cuando sueltes el Excel, tus textos se quedan.</p><button type="button" id="prepara" class="w-sec">Empezar sin el Excel</button></div><p><strong>¿Es una página de empresa o asociación?</strong> Entra como administrador en Estadísticas, abre Contenido y pulsa Exportar.</p></div>
+  </section>
+</main>
+
+<main id="taller" class="w-taller" hidden>
+  <form id="form" class="w-panel" autocomplete="off">
+    <div class="w-pest" role="tablist" aria-label="Qué quieres cambiar">
+      <button type="button" role="tab" id="t-historia" aria-controls="p-historia">Tu historia</button><button type="button" role="tab" id="t-numeros" aria-controls="p-numeros">Tus números</button><button type="button" role="tab" id="t-post" aria-controls="p-post">Compartir</button>
+    </div>
+    <div class="w-hoja">
+      <p id="aviso" class="w-aviso" role="status" hidden></p>
+      <section id="p-historia" role="tabpanel" aria-labelledby="t-historia">
+        <label class="w-nombre"><span id="delano">El 2026 de</span><input id="nombre" maxlength="18" aria-label="Tu nombre" placeholder="tu nombre"></label>
+        <h2 class="w-h2">¿Qué recordarás del año?</h2>
+        <div id="hitos"></div>
+        <button type="button" id="mas" class="w-mas">Añadir otro momento</button>
+      </section>
+      <section id="p-numeros" role="tabpanel" aria-labelledby="t-numeros" hidden>
+        <div id="cifras" hidden><label class="w-tengo" id="tengo"><input type="file" id="archivo2" accept=".xlsx,.xls"><b>Ya tengo el Excel</b><span>Rellena las cifras solo y salen las cinco tarjetas</span></label><h2 class="w-h2">O escribe tus cifras del año</h2>
+          <div class="w-dos"><label>Impresiones<input id="c-imp" inputmode="numeric" placeholder="12.500"></label><label>Publicaciones<input id="c-posts" inputmode="numeric" placeholder="24"></label><label>Seguidores hoy<input id="c-seg" inputmode="numeric" placeholder="1.180"></label><label>Seguidores nuevos<input id="c-mas" inputmode="numeric" placeholder="210"></label></div></div>
+        <div id="leidas" hidden><h2 class="w-h2">Esto dice tu Excel</h2><dl id="resumen"></dl></div>
+        <div id="titulos" hidden><h2 class="w-h2">Títulos de tus posts más vistos</h2><div id="tops"></div></div>
+      </section>
+      <section id="p-post" role="tabpanel" aria-labelledby="t-post" hidden>
+        <h2 class="w-h2">¿Cómo lo quieres compartir?</h2>
+        <div id="formatos" class="w-formatos" role="radiogroup" aria-label="Formato"></div>
+        <h2 class="w-h2">Qué decir en tu post</h2>
+        <div id="tonos" class="w-tonos" role="group" aria-label="Propuestas de texto"></div>
+        <textarea id="post" rows="10" aria-label="Texto para tu post"></textarea><button type="button" id="copia" class="w-sec">Copiar texto</button>
+        <h2 class="w-h2 w-sep">Cómo publicarlo</h2>
+        <ol id="pasos" class="w-pasos"></ol>
+      </section>
+    </div>
+    <div class="w-baja"><button type="button" class="w-fuerte" id="baja">Descargar carrusel</button><button type="button" id="otros" class="w-sec">Otros formatos</button><button type="button" id="manda" class="w-sec" hidden>Compartir</button><p id="estado" role="status"></p></div>
+  </form>
+  <section class="w-vista" aria-label="Vista previa">
+    <div id="estilos" class="w-estilos" role="radiogroup" aria-label="Estilo"></div>
+    <div id="tarjetas" tabindex="0" aria-label="Tarjetas"></div>
+    <div class="w-nav"><button type="button" id="ant" aria-label="Tarjeta anterior">←</button><span id="cual"></span><button type="button" id="sig" aria-label="Tarjeta siguiente">→</button></div>
+  </section>
+</main>
+<footer class="w-pie"><span>Creado por <a href="https://github.com/errivi" target="_blank" rel="author noopener">Eric Riveiro</a></span><span><a href="https://github.com/errivi/linkrecap" target="_blank" rel="noopener">Código abierto (AGPL-3.0)</a></span><span><a href="privacidad.html">Privacidad y aviso legal</a></span><span>Proyecto independiente, sin relación con LinkedIn.</span></footer>
+<script src="js/cuento.js"></script><script src="js/libro.js"></script><script src="js/perfil.js"></script><script src="js/exportar.js"></script><script src="js/compartir.js"></script>
+<script src="plantillas/periodico.js"></script><script src="plantillas/terminal.js"></script><script src="plantillas/noventas.js"></script>
+<script src="js/app.js"></script>
+</body></html>

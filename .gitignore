@@ -1,0 +1,7 @@
+# Datos personales: nunca subir Excels reales
+*.xls
+*.xlsx
+*.csv
+.env*
+.DS_Store
+Thumbs.db
