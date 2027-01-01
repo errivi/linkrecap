@@ -86,12 +86,12 @@
 .w #tops input{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--n);margin-bottom:8px}
 .w #post{display:block;width:100%;padding:12px;border:2px solid var(--n);resize:vertical;line-height:1.45;margin-bottom:10px}
 .w ::placeholder{color:#6b6b6b;opacity:1}
-.w-baja{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 24px;border-top:2px solid var(--n)}#estado{grid-column:1/-1;margin:0;font-size:15px;line-height:1.35}
+.w-baja{display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px;border-top:2px solid var(--n)}#estado{flex:0 0 100%;margin:0;font-size:15px;line-height:1.35}
 
 .w-pie a{color:inherit;font-weight:600;text-underline-offset:3px}.w-pie a:focus-visible{outline-color:var(--a);box-shadow:none}
 
 /* Compartir */
-.w .w-baja button{white-space:nowrap;padding:0 12px;font-size:17px}.w-baja:has(#otros[hidden]):has(#manda[hidden]) #baja{grid-column:1/-1}
+.w .w-baja button{flex:1 0 max-content;white-space:nowrap;padding:0 9px;font-size:16px}
 .w-formatos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
 .w-formatos label{position:relative;display:flex;gap:10px;align-items:center;padding:10px;border:2px solid #b5b5b5;cursor:pointer}
 .w-formatos label:hover{border-color:var(--n)}.w-formatos label:has(:checked){border-color:var(--n);background:var(--a)}.w-formatos label:has(:focus-visible){outline:3px solid var(--n);outline-offset:2px}.w-formatos label:has(:disabled){opacity:.55;cursor:not-allowed}
