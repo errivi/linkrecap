@@ -107,8 +107,8 @@ css:`
 .noventas .ve>header i.ce{margin:0}
 .noventas .ve>header i::before,.noventas .ve>header i::after{content:'';position:absolute;background:#000}
 .noventas .ve>header .mn::before{left:1.3cqw;bottom:1.2cqw;width:2cqw;height:.7cqw}
-.noventas .ve>header .mx::before{left:1.2cqw;top:1cqw;width:2.8cqw;height:2.7cqw;background:none;border:var(--u) solid #000;border-top-width:.75cqw}
-.noventas .ve>header .ce::before,.noventas .ve>header .ce::after{left:1.1cqw;top:2.1cqw;width:3cqw;height:.6cqw;transform:rotate(45deg)}.noventas .ve>header .ce::after{transform:rotate(-45deg)}
+.noventas .ve>header .mx::before{box-sizing:border-box;left:1.2cqw;top:1.1cqw;width:2.64cqw;height:2.42cqw;background:none;border:var(--u) solid #000;border-top-width:.75cqw}
+.noventas .ve>header .ce::before,.noventas .ve>header .ce::after{left:1.02cqw;top:2.02cqw;width:3cqw;height:.6cqw;transform:rotate(45deg)}.noventas .ve>header .ce::after{transform:rotate(-45deg)}
 .noventas .hu{background:#fff;box-shadow:inset var(--u) var(--u) #808080,inset calc(var(--u)*-1) calc(var(--u)*-1) #fff,inset calc(var(--u)*2) calc(var(--u)*2) #000,inset calc(var(--u)*-2) calc(var(--u)*-2) #dfdfdf}
 .noventas .bt{display:flex;align-items:center;justify-content:center;background:#c0c0c0;white-space:nowrap;box-shadow:inset calc(var(--u)*-1) calc(var(--u)*-1) #000,inset var(--u) var(--u) #fff,inset calc(var(--u)*-2) calc(var(--u)*-2) #808080}
 .noventas .bt>span{display:flex;align-items:center;gap:1.2cqw}
