@@ -21,6 +21,6 @@ tarjetas:(d,c)=>[
 d.sinM?'':`${cab('./meses.sh',d)}<h2 class="m" style="margin-bottom:auto">${c.meses[0]}</h2><div>${d.m.map((v,i)=>fila(MES[i].slice(0,3),v,Math.max(...d.m),f(v))).join('')}</div>`,
 d.pub&&d.pub.z[0]?`${cab('traceroute publico',d)}<h2 class="m">Mi público está sobre todo en ${e(d.pub.z[0][0])}</h2><div style="--a:27cqw;margin-top:7cqw">${d.pub.z.map(z=>fila(z[0],z[1],d.pub.z[0][1],z[1]+' %')).join('')}</div><p class="pie">${f(d.pub.alc)} personas alcanzadas</p><p class="ran"># ${rango(d)}</p>`
 :!(d.top||[])[0]?'':`${cab('sort -rn posts | head -'+Math.min(5,d.top.length),d)}<h2 class="m">Lo más visto</h2><ol>${d.top.slice(0,5).map(t=>`<li><b>${f(t[2])}</b><span>${e(t[1])}</span><i style="width:${t[2]/d.top[0][2]*100}%"></i></li>`).join('')}</ol><p class="ran"># impresiones de cada post</p>`,
-`${cab('git log --hitos',d)}<h2>Lo que recordaré</h2><ul style="margin-top:4cqw">${d.h.map(h=>`<li><small>${e(h[0].toLowerCase())}</small>${e(h[1])}</li>`).join('')}</ul><p class="ran"># hecho con linkrecap</p>`
+`${cab('git log --hitos',d)}<h2>Lo que ${d.tipo==='empresa'?'recordaremos':'recordaré'}</h2><ul style="margin-top:4cqw">${d.h.map(h=>`<li><small>${e(h[0].toLowerCase())}</small>${e(h[1])}</li>`).join('')}</ul><p class="ran"># hecho con linkrecap</p>`
 ].filter(Boolean).map(x=>`<div>${x}</div>`)};
 }

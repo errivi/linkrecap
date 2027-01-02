@@ -80,8 +80,8 @@ const publico=(d,c)=>{const z=d.pub.z.slice(0,3).map(([n,v],i)=>[n,v,ZC[i]]),re=
 
 // Sin datos de público (páginas de empresa): los posts más vistos, como una carpeta abierta
 const vistos=(d,c)=>{const t=d.top.slice(0,5),mx=t[0][2],pc=Math.round(mx/d.imp*100);
-  return pantalla(d,ventana(hoja(),'Explorador de posts',menu('Archivo','Ver','Ayuda')+`<h2 style="font-size:${cabe('Lo más visto',85,1,11.4)}cqw">Lo más visto</h2>
-  <div class="hu lv"><p><span>Nombre</span><span>Impresiones</span></p><ul>${t.map(([cu,n,v],i)=>`<li${i?'':' class="on"'}>${hoja()}<div><span>${E(n)}</span><i style="width:${v/mx*100}%"></i></div><b>${f(v)}</b></li>`).join('')}</ul></div>
+  return pantalla(d,ventana(hoja(),'Explorador de posts',menu('Archivo','Ver','Ayuda')+`<h2 style="font-size:${cabe('Lo más visto',85,1,t.length>3?8:11.4)}cqw">Lo más visto</h2>
+  <div class="hu lv${t.length>3?' mu':''}"><p><span>Nombre</span><span>Impresiones</span></p><ul>${t.map(([cu,n,v],i)=>`<li${i?'':' class="on"'}>${hoja()}<div><span>${E(n)}</span><i style="width:${v/mx*100}%"></i></div><b>${f(v)}</b></li>`).join('')}</ul></div>
   <div class="st"><span><b>${f(d.posts)}</b> ${d.posts==1?'post':'posts'}</span><span>Total <b>${f(d.imp)}</b></span></div>`,'x3'),
   `El primero se llevó el ${pc} %.`)};
 
@@ -171,6 +171,7 @@ css:`
 .noventas .lv p{flex:none;display:flex;justify-content:space-between;font-size:3.9cqw;line-height:6cqw}.noventas .lv p span{background:#c0c0c0;padding:0 2cqw;box-shadow:inset calc(var(--u)*-1) calc(var(--u)*-1) #808080,inset var(--u) var(--u) #fff}.noventas .lv p span:first-child{flex:1}
 .noventas .lv ul{flex:1;list-style:none;display:flex;flex-direction:column}.noventas .lv li{flex:1;max-height:16cqw;display:flex;align-items:center;gap:2cqw;padding:0 2cqw}.noventas .lv li .px{width:6cqw}.noventas .lv li div{flex:1}.noventas .lv li span{display:block;font-size:4.3cqw;line-height:1.1}
 .noventas .lv li i{display:block;height:1.8cqw;margin-top:.9cqw;background:#1084d0}.noventas .lv li b{font-size:4.8cqw}.noventas .lv .on{background:#000080;color:#fff}.noventas .lv .on i{background:#ffe11a}
+.noventas .mu li span{font-size:3.9cqw;line-height:1.05}.noventas .mu li i{height:1.1cqw;margin-top:.5cqw}.noventas .mu li b{font-size:4.5cqw}
 /* 5 hitos */
 .noventas .ap{background:repeating-conic-gradient(#005c5c 0 25%,#007474 0 50%) 0 0/1.48cqw 1.48cqw}
 .noventas .es .ti{color:#fff;font-size:7.9cqw;text-shadow:.5cqw .5cqw #000;white-space:nowrap}

@@ -362,8 +362,8 @@ PLANTILLAS.periodico = {
 
 .periodico .cla{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column;border-top:.2cqw solid #141414}
 .periodico .cla li{flex:1;display:grid;grid-template-columns:7cqw 1fr 15cqw;column-gap:2cqw;align-items:center;border-bottom:.2cqw solid #999}.periodico .cla li:last-child{border:0}
-.periodico .cla b{font:700 9cqw/.8 var(--t)}.periodico .cla p{font:600 3.6cqw/1.12 var(--x);text-align:left;text-indent:0}
-.periodico .cla i{display:block;height:2.2cqw;margin-top:1.1cqw;background:repeating-linear-gradient(90deg,#141414 0 .22cqw,#0000 .22cqw .7cqw)}.periodico .cla .top i{background:var(--r)}.periodico .cla .top b,.periodico .cla .top em{color:var(--r)}
+.periodico .cla b{font:700 9cqw/.8 var(--t)}.periodico .cla p{font:600 3.5cqw/1.05 var(--x);text-align:left;text-indent:0}
+.periodico .cla i{display:block;height:1.4cqw;margin-top:.7cqw;background:repeating-linear-gradient(90deg,#141414 0 .22cqw,#0000 .22cqw .7cqw)}.periodico .cla .top i{background:var(--r)}.periodico .cla .top b,.periodico .cla .top em{color:var(--r)}
 .periodico .cla em{font:700 6.4cqw/.85 var(--t);text-align:right}.periodico .cla small{display:block;font:500 2.5cqw/1.2 var(--s);color:#444;margin-top:.7cqw}
 
 .periodico .lema{font:600 3.5cqw/1.2 var(--x);padding:1.2cqw 0;border-bottom:.2cqw solid #141414;text-align:center}

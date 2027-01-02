@@ -22,7 +22,7 @@ const pagina = n => {
   [...$('paginas').children].forEach((b, k) => b.setAttribute('aria-pressed', k === n));
 };
 $('estilos').innerHTML = ESTILOS.map(i => `<label><input type="radio" name="estilo" value="${i}"><span class="w-mini" aria-hidden="true"></span><b>${CORTO[i]}</b></label>`).join('');
-const IDEAS = ['Nuevo trabajo', 'Terminé los estudios', 'Mi primera charla', 'Lancé un proyecto'];
+const IDEAS = ['Nuevo trabajo', 'Terminé los estudios', 'Mi primera charla', 'Lancé un proyecto'], IDEAS_PAGINA = ['Primer evento', 'Nuevo equipo', 'Lanzamos un proyecto', 'Ganamos un premio'];
 $('hitos').innerHTML = [0, 1, 2].map(i => `<div class="w-hito"><div class="w-fila"><select aria-label="Cuándo, momento ${i + 1}"><option>Todo el año</option>${MES.map(m => `<option>${M(m)}</option>`).join('')}</select><button type="button" class="w-sube" ${i ? '' : 'hidden'}>Poner en portada</button><span class="w-tag" ${i ? 'hidden' : ''}>Titular de tu portada</span><button type="button" class="w-quita" aria-label="Quitar momento ${i + 1}" ${i ? '' : 'hidden'}>Quitar</button></div><input maxlength="45" aria-label="Momento ${i + 1}" placeholder="${['Escríbelo como un titular', 'Otro momento', 'Y uno más'][i]}"></div>`).join('') + `<p class="w-ideas" id="ideas">${IDEAS.map(x => `<button type="button">${x}</button>`).join('')}</p>`;
 const hitos = [...document.querySelectorAll('.w-hito')], cuando = x => x.querySelector('select'), que = x => x.querySelector('input');
 const estilo = () => id;
@@ -42,23 +42,25 @@ const lista = () => hitos.slice(0, huecos).map(x => [cuando(x).value, que(x).val
 const falta = () => !D || !D.sinM ? null : !entero('c-imp') ? ['c-imp', 'impresiones'] : !entero('c-seg') ? ['c-seg', 'seguidores'] : null;
 const entero = i => +$(i).value.replace(/\D/g, '') || 0;
 const perfil = () => {
-  const d = {...D, n: $('nombre').value.trim() || 'mi perfil'};
+  const d = {...D, n: $('nombre').value.trim() || (nos(D) ? 'nuestra página' : 'mi perfil')};
   if (D.sinM) { Object.assign(d, {imp: entero('c-imp'), posts: entero('c-posts'), seg: entero('c-seg') || null}); d.mas = d.seg ? Math.min(entero('c-mas'), d.seg) : null; }
   d.h = lista().map(x => [x[0], x[1].trim()]).filter(x => x[1]);
-  if (!d.h.length) d.h = [['Todo el año', `Mi ${d.ano} en portada`]];
+  if (!d.h.length) d.h = [['Todo el año', `${Mi(d)} ${d.ano} en portada`]];
   if (d.top.length) d.top = d.top.map((t, i) => [t[0], ($('tops').children[i].value.trim() || t[1]), t[2]]);
   return d;
 };
 const tarjetas = d => PLANTILLAS[estilo()].tarjetas(d, cuento(d));
 // Tres propuestas de texto. Solo usan lo que la persona ha escrito o lo que dice su Excel
 const numerosDe = d => `${d.posts ? `${f(d.posts)} ${d.posts === 1 ? 'publicación' : 'publicaciones'} y ` : ''}${f(d.imp)} impresiones`;
+// Las páginas de empresa o asociación hablan en plural
+const nos = d => d.tipo === 'empresa', mi = d => nos(d) ? 'nuestro' : 'mi', Mi = d => nos(d) ? 'Nuestro' : 'Mi';
 const TONOS = {
-  historia: ['Historia', d => [`Si mi ${d.ano} fuera un periódico, la portada diría: «${d.h[0][1]}».`, ...(d.h.length > 1 ? ['', 'También lo recordaré por:', ...d.h.slice(1).map(h => `- ${h[1]}${h[0] === 'Todo el año' ? '' : ` (${h[0].toLowerCase()})`}`)] : []), '', `${d.posts && d.posts <= 12 ? 'No hace falta publicar mucho para tener un año que contar. En mi caso' : 'En números'}: ${numerosDe(d)}.`, '', `¿Cuál sería tu titular de ${d.ano}?`]],
-  cifras: ['Con cifras', d => [`Mi ${d.ano} en LinkedIn, en portada:`, '', ...d.h.map(h => `- ${h[0]}: ${h[1]}`), '', `En números: ${numerosDe(d)}.${d.mas ? ` ${d.mas === 1 ? 'Una persona nueva' : `${f(d.mas)} personas nuevas`} por aquí. ¡Gracias!` : ''}`]],
-  breve: ['Breve', d => [`Mi ${d.ano} en un titular: «${d.h[0][1]}».`, '', '¿Y el tuyo?']],
+  historia: ['Historia', d => [`Si ${mi(d)} ${d.ano} fuera un periódico, la portada diría: «${d.h[0][1]}».`, ...(d.h.length > 1 ? ['', `También lo ${nos(d) ? 'recordaremos' : 'recordaré'} por:`, ...d.h.slice(1).map(h => `- ${h[1]}${h[0] === 'Todo el año' ? '' : ` (${h[0].toLowerCase()})`}`)] : []), '', `${d.posts && d.posts <= 12 ? 'No hace falta publicar mucho para tener un año que contar. En ' + mi(d) + ' caso' : 'En números'}: ${numerosDe(d)}.`, '', `¿Cuál sería tu titular de ${d.ano}?`]],
+  cifras: ['Con cifras', d => [`${Mi(d)} ${d.ano} en LinkedIn, en portada:`, '', ...d.h.map(h => `- ${h[0]}: ${h[1]}`), '', `En números: ${numerosDe(d)}.${d.mas ? ` ${d.mas === 1 ? 'Una persona nueva' : `${f(d.mas)} personas nuevas`} por aquí. ¡Gracias!` : ''}`]],
+  breve: ['Breve', d => [`${Mi(d)} ${d.ano} en un titular: «${d.h[0][1]}».`, '', '¿Y el tuyo?']],
 };
 let tono = 'historia', formato = 'pdf', listo = null;
-const textoPost = d => [...TONOS[tono][1](d), '', `Lo he hecho gratis con Linkrecap: ${URL_PUBLICA}`].join('\n');
+const textoPost = d => [...TONOS[tono][1](d), '', `Lo ${nos(d) ? 'hemos' : 'he'} hecho gratis con Linkrecap: ${URL_PUBLICA}`].join('\n');
 const FORMATOS = {
   pdf: ['Carrusel', 'Un PDF que se pasa página a página.', 'pdf', 'Descargar carrusel', 'Elige añadir un documento y sube el PDF. Ponle de título «Mi año en portada».'],
   video: ['Vídeo', 'Las tarjetas pasan solas.', 'mp4', 'Descargar vídeo', 'Elige añadir contenido multimedia y sube el vídeo.'],
@@ -69,7 +71,7 @@ $('formatos').innerHTML = Object.entries(FORMATOS).map(([k, x]) => `<label><inpu
 $('tonos').innerHTML = Object.entries(TONOS).map(([k, x]) => `<button type="button" data-tono="${k}" aria-pressed="${k === tono}">${x[0]}</button>`).join('');
 const ofrece = () => {
   const F = FORMATOS[formato], no = falta(); $('baja').textContent = no ? `Falta: ${no[1]}` : F[3];
-  $('pasos').innerHTML = ['Descarga el archivo y copia el texto.', `<a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Abre LinkedIn</a> y crea una publicación.`, F[4], 'Pega el texto y publica.'].map(x => `<li>${x}</li>`).join('');
+  $('pasos').innerHTML = ['Descarga el archivo y copia el texto.', `<a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Abre LinkedIn</a> y crea una publicación.`, D && nos(D) ? F[4].replace('«Mi año', '«Nuestro año') : F[4], 'Pega el texto y publica.'].map(x => `<li>${x}</li>`).join('');
 };
 const olvida = () => { listo = null; $('manda').hidden = true; $('otros').hidden = !$('p-post').hidden; };
 const pinta = () => {
@@ -94,6 +96,7 @@ const abre = (d, aviso) => {
   $('cifras').hidden = !d.sinM; $('aviso').hidden = !aviso; $('aviso').textContent = aviso || ''; $('nombre').value = d.n || '';
   pon(d.h || []); huecos = Math.max(1, (d.h || []).length); document.body.classList.add('w-editando');
   $('leidas').hidden = !!d.sinM;
+  $('recuerdo').textContent = `¿Qué ${nos(d) ? 'recordaréis' : 'recordarás'} del año?`; [...$('ideas').children].forEach((b, i) => b.textContent = (nos(d) ? IDEAS_PAGINA : IDEAS)[i]);
   $('resumen').innerHTML = [['Impresiones', d.imp], ['Publicaciones', d.posts], ['Seguidores', d.seg], ['Seguidores nuevos', d.mas]].filter(x => x[1] != null).map(x => `<div><dt>${x[0]}</dt><dd>${f(x[1])}</dd></div>`).join('');
   pestana(d.sinM ? 'numeros' : 'historia');
   $('titulos').hidden = !d.top.length; $('tops').innerHTML = d.top.map((t, i) => `<input maxlength="45" aria-label="Título del post ${i + 1}" value="${esc(t[1])}">`).join('');
@@ -140,7 +143,7 @@ const baja = async () => {
     const hs = tarjetas(d), va = (i, n) => di(`Preparando la tarjeta ${i} de ${n}…`); let b;
     if (formato === 'pdf' || formato === 'png') b = await exportar(formato, estilo(), hs, nombre, va);
     else {
-      const l = [], datos = {fondo: PLANTILLAS[estilo()].fondo, titulo: d.n === 'mi perfil' ? `Mi ${d.ano}` : `El ${d.ano} de ${d.n}`, url: URL_PUBLICA};
+      const l = [], datos = {fondo: PLANTILLAS[estilo()].fondo, titulo: /^(mi perfil|nuestra página)$/.test(d.n) ? `${Mi(d)} ${d.ano}` : `El ${d.ano} de ${d.n}`, url: URL_PUBLICA};
       for (const [i, h] of hs.entries()) { va(i + 1, hs.length); l.push(await lienzoDe(estilo(), h)); }
       if (formato === 'collage') { di('Montando el collage…'); const c = await collage(l, datos); b = await new Promise((ok, no) => c.toBlob(x => x ? ok(x) : no(new Error('lienzo')), 'image/png')); }
       else b = await video(l, datos, k => di(`Montando el vídeo, ${Math.round(k * 100)} %`));
