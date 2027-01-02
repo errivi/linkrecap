@@ -133,3 +133,5 @@
 .w-notas .w-sec{margin-top:12px}.w-espera>div{max-width:none}
 .w-legal ul{margin:0;padding-left:1.1em}.w-legal li{margin-bottom:6px}
 .w-legal p:last-child{margin-top:26px}
+.w-movil{display:none}
+@media (max-width:760px),(pointer:coarse) and (max-width:1100px){.w-movil{display:block;margin:12px 0 0;font-size:17px;line-height:1.35}}
